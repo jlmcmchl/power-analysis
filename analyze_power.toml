@@ -1,0 +1,28 @@
+# Power analysis configuration
+# Group Phoenix6 device paths into named summations for plotting.
+
+# Optional: override default enable tolerance (seconds) when merging logs
+# enable_tolerance = 60.0
+
+# Topic used for enabled/disabled state. false means disabled.
+# Used for brownout counting in summarize_matches.py.
+robot_enable_topic = "RobotEnable"
+
+# Device groups: each group is summed separately and shown as a named total.
+# Use device names (e.g. TalonFX1, DriveLeft) or fnmatch patterns (e.g. "Drive*").
+# Paths like Phoenix6/TalonFX1 are accepted; the device name is extracted.
+# Devices not listed are excluded unless include_ungrouped = true.
+[groups]
+Drive = ["TalonFX-1", "TalonFX-2", "TalonFX-3", "TalonFX-4"]
+Intake = ["TalonFX-20", "TalonFX-21"]
+Flywheel = ["TalonFX-11", "TalonFX-12", "TalonFX-13", "TalonFX-14"]
+Rotor_Rollers = ["TalonFX-18"]
+Rotor = ["TalonFX-17"]
+Turret = ["TalonFX-16"]
+Steer = ["TalonFX-5", "TalonFX-6", "TalonFX-7", "TalonFX-8"]
+Intake_Deploy = ["TalonFX-19"]
+Hood = ["TalonFX-15"]
+
+
+# Include devices that don't match any group in an "Ungrouped" summation
+include_ungrouped = false
